@@ -1,0 +1,9 @@
+{
+  "name": "STUDY INDIA",
+  "short_name": "STUDY INDIA",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#123d70",
+  "description": "कक्षा 1 से 12 के विद्यार्थियों के लिए पढ़ाई का ऐप"
+}

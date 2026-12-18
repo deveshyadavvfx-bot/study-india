@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123d70"><title>STUDY INDIA</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--blue:#123d70;--light:#eaf2fb;--ink:#152238;--muted:#63738a;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;background:#f4f7fb;color:var(--ink)}
+header{background:linear-gradient(135deg,#123d70,#2368a7);color:white;padding:22px 18px 25px;border-radius:0 0 24px 24px}
+.brand{font-weight:900;letter-spacing:1px;font-size:24px}.tag{opacity:.88;font-size:12px}.hero{font-size:21px;font-weight:800;margin:20px 0 5px}.sub{font-size:13px;opacity:.9}
+main{max-width:760px;margin:auto;padding:14px}.panel{background:white;border-radius:16px;padding:15px;margin:12px 0;box-shadow:0 3px 14px #17375e0b}
+label{font-size:13px;font-weight:700;display:block;margin:8px 0 5px}select,input,textarea{width:100%;padding:11px;border:1px solid #d7e0eb;border-radius:10px;font:inherit;background:white;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tile{border:0;background:#eaf2fb;padding:15px;border-radius:13px;text-align:left;color:#123d70;font-weight:750;min-height:84px}.tile span{display:block;font-size:24px;margin-bottom:6px}
+h2{font-size:17px;margin:3px 0 10px}.muted{color:var(--muted);font-size:13px}.btn{background:var(--blue);color:white;border:0;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer}.btn.secondary{background:#eaf2fb;color:var(--blue)}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+nav{position:sticky;bottom:0;background:#fff;border-top:1px solid #e2e8f0;display:flex;justify-content:space-around;padding:9px 3px;max-width:760px;margin:auto}
+nav button{border:0;background:none;color:#52647b;font-weight:700;font-size:12px;padding:7px}
+nav button.active{color:#123d70}
+.view{display:none}.view.active{display:block}.q{padding:12px;background:#f5f8fc;border-radius:12px;margin:10px 0}.option{display:block;padding:9px;margin:6px 0;border:1px solid #d7e0eb;border-radius:9px;cursor:pointer}.option input{width:auto;margin-right:7px}
+.note{border-left:4px solid #2368a7;padding:10px;background:#f5f8fc;border-radius:8px;margin:8px 0;white-space:pre-wrap}
+footer{text-align:center;color:#78869a;font-size:11px;padding:18px}
+</style>
+</head>
+<body>
+<header><div class="brand">🎓 STUDY INDIA</div><div class="tag">LEARN • PRACTICE • SUCCEED</div><div class="hero">हर विद्यार्थी की डिजिटल पढ़ाई</div><div class="sub">कक्षा 1 से 12 • सभी बोर्ड • हिंदी और English</div></header>
+<main>
+<section id="home" class="view active">
+ <div class="panel"><h2>अपनी पढ़ाई चुनें</h2>
+  <div class="row"><div><label for="classSel">कक्षा</label><select id="classSel"></select></div><div><label for="boardSel">बोर्ड</label><select id="boardSel"><option>All Boards</option><option>CBSE</option><option>UP Board</option><option>ICSE</option><option>State Board</option><option>Other</option></select></div></div>
+  <label for="langSel">भाषा</label><select id="langSel"><option>हिंदी</option><option>English</option></select>
+  <p class="muted" id="profileMsg">आपकी पसंद इसी डिवाइस में सेव होगी।</p><button class="btn" id="saveProfile">सेटिंग सेव करें</button>
+ </div>
+ <h2>क्या पढ़ना चाहते हैं?</h2><div class="grid">
+  <button class="tile" data-go="notes"><span>📚</span>मेरे नोट्स</button>
+  <button class="tile" data-go="quiz"><span>✍️</span>प्रैक्टिस टेस्ट</button>
+  <button class="tile" data-go="progress"><span>📈</span>मेरी प्रगति</button>
+  <button class="tile" data-go="about"><span>ℹ️</span>ऐप के बारे में</button>
+ </div>
+ <div class="panel"><h2>आज का लक्ष्य</h2><p class="muted">आज एक विषय चुनें, कुछ नोट्स पढ़ें और छोटा टेस्ट हल करें।</p></div>
+</section>
+<section id="notes" class="view">
+ <div class="panel"><h2>📚 मेरे नोट्स</h2><p class="muted">इस शुरुआती वर्जन में अपने नोट्स जोड़ें और इसी डिवाइस पर सेव रखें।</p>
+ <label>विषय</label><select id="noteSubject"><option>गणित / Mathematics</option><option>विज्ञान / Science</option><option>हिंदी / Hindi</option><option>English</option><option>सामाजिक विज्ञान / Social Science</option><option>अन्य</option></select>
+ <label>नोट्स लिखें</label><textarea id="noteText" rows="4" placeholder="यहाँ अपने नोट्स लिखें..."></textarea><button class="btn" id="addNote">नोट सेव करें</button></div>
+ <div class="panel"><h2>सेव किए गए नोट्स</h2><div id="notesList" class="muted">अभी कोई नोट नहीं है।</div></div>
+</section>
+<section id="quiz" class="view">
+ <div class="panel"><h2>✍️ गणित – छोटा अभ्यास</h2><p class="muted">डेमो टेस्ट: 5 सवाल। सही जवाब चुनें और परिणाम देखें।</p><div id="quizArea"></div><button class="btn" id="submitQuiz">टेस्ट जमा करें</button><p id="quizResult" aria-live="polite"></p></div>
+</section>
+<section id="progress" class="view">
+ <div class="panel"><h2>📈 मेरी प्रगति</h2><div class="grid"><div class="q"><div class="muted">सेव नोट्स</div><strong id="noteCount">0</strong></div><div class="q"><div class="muted">दिए गए टेस्ट</div><strong id="testCount">0</strong></div><div class="q"><div class="muted">सही जवाब</div><strong id="correctCount">0</strong></div><div class="q"><div class="muted">आखिरी स्कोर</div><strong id="lastScore">—</strong></div></div></div>
+</section>
+<section id="about" class="view"><div class="panel"><h2>STUDY INDIA – Version 1.0</h2><p>यह शुरुआती वर्किंग प्रोटोटाइप है। इसमें कक्षा और बोर्ड चुनना, अपने नोट्स सेव करना, अभ्यास टेस्ट देना और प्रगति देखना उपलब्ध है।</p><p class="muted">अभी इसमें आधिकारिक पाठ्यपुस्तकें, सभी कक्षाओं का सत्यापित पाठ्यक्रम, ऑनलाइन अकाउंट और क्लाउड सिंक शामिल नहीं हैं। आगे इन्हें सही स्रोतों और टेस्टिंग के साथ जोड़ा जाएगा।</p></div></section>
+</main>
+<nav><button class="active" data-go="home">🏠 होम</button><button data-go="notes">📚 नोट्स</button><button data-go="quiz">✍️ टेस्ट</button><button data-go="progress">📈 प्रगति</button></nav>
+<footer>STUDY INDIA • सीखना सबका अधिकार</footer>
+<script>
+const $=id=>document.getElementById(id);
+for(let i=1;i<=12;i++){let o=document.createElement('option');o.value=i;o.textContent='कक्षा '+i;$('classSel').append(o)}
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+let profile=get('si_profile',{cls:'1',board:'All Boards',lang:'हिंदी'}), notes=get('si_notes',[]), stats=get('si_stats',{tests:0,correct:0,last:null});
+$('classSel').value=profile.cls;$('boardSel').value=profile.board;$('langSel').value=profile.lang;
+function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.go===id));if(id==='progress')renderStats();if(id==='notes')renderNotes()}
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+$('saveProfile').onclick=()=>{profile={cls:$('classSel').value,board:$('boardSel').value,lang:$('langSel').value};localStorage.setItem('si_profile',JSON.stringify(profile));$('profileMsg').textContent='सेटिंग सेव हो गई: कक्षा '+profile.cls+' • '+profile.board};
+$('addNote').onclick=()=>{let t=$('noteText').value.trim();if(!t){alert('पहले नोट्स लिखें।');return}notes.unshift({subject:$('noteSubject').value,text:t,date:new Date().toLocaleDateString('hi-IN')});localStorage.setItem('si_notes',JSON.stringify(notes));$('noteText').value='';renderNotes()};
+function renderNotes(){$('notesList').innerHTML='';if(!notes.length){$('notesList').textContent='अभी कोई नोट नहीं है।';return}notes.forEach((n,i)=>{let d=document.createElement('div');d.className='note';let b=document.createElement('b');b.textContent=n.subject+' • '+n.date;let p=document.createElement('div');p.textContent=n.text;let del=document.createElement('button');del.className='btn secondary';del.textContent='हटाएँ';del.onclick=()=>{notes.splice(i,1);localStorage.setItem('si_notes',JSON.stringify(notes));renderNotes()};d.append(b,p,del);$('notesList').append(d)})}
+const questions=[['12 + 8 = ?', ['18','20','22','24'],1],['5 × 6 = ?', ['11','25','30','35'],2],['100 में कितने दहाई होते हैं?', ['1','5','10','100'],2],['एक सप्ताह में कितने दिन होते हैं?', ['5','6','7','8'],2],['आधा का भिन्न रूप क्या है?', ['1/2','1/3','2/3','1/4'],0]];
+function renderQuiz(){$('quizArea').innerHTML='';questions.forEach((q,i)=>{let d=document.createElement('div');d.className='q';let title=document.createElement('b');title.textContent=(i+1)+'. '+q[0];d.append(title);q[1].forEach((v,j)=>{let l=document.createElement('label');l.className='option';let r=document.createElement('input');r.type='radio';r.name='q'+i;r.value=j;l.append(r,document.createTextNode(v));d.append(l)});$('quizArea').append(d)})}
+$('submitQuiz').onclick=()=>{let correct=0,answered=0;questions.forEach((q,i)=>{let a=document.querySelector('input[name=q'+i+']:checked');if(a){answered++;if(+a.value===q[2])correct++}});if(answered<questions.length){$('quizResult').textContent='कृपया सभी 5 सवालों के जवाब चुनें।';return}stats.tests++;stats.correct+=correct;stats.last=correct+'/'+questions.length;localStorage.setItem('si_stats',JSON.stringify(stats));$('quizResult').textContent='आपका स्कोर: '+correct+' / 5';renderStats()};
+function renderStats(){$('noteCount').textContent=notes.length;$('testCount').textContent=stats.tests;$('correctCount').textContent=stats.correct;$('lastScore').textContent=stats.last??'—'}
+renderQuiz();renderNotes();renderStats();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
